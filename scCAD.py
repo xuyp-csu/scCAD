@@ -24,7 +24,7 @@ def normalize(adata, filter_min_counts=True, size_factors=True, normalize_input=
     else:
         adata.obs['size_factors'] = 1.0
     if logtrans_input:
-        sc.pp.log1p(adata)
+        sc.pp.log1p(adata, base=2)
     if normalize_input:
         sc.pp.scale(adata)
     return adata
@@ -247,7 +247,7 @@ def scCAD(data,
             i_nearest_neighbor_index = np.argsort(distance_matrix[i, :])
             for j in i_nearest_neighbor_index:
                 dist = distance_matrix[i, j]
-                if dist <= np.percentile(np.min(distance_matrix, axis=0), merge_h) and sorted([i, j]) not in comb_id:
+                if dist < np.percentile(np.min(distance_matrix, axis=0), merge_h) and sorted([i, j]) not in comb_id:
                     comb_id.append(sorted([i, j]))
 
         merged = []
@@ -311,7 +311,7 @@ def scCAD(data,
         overlap = np.array(overlap)
         remain_degs_list = []
         for i in range(n_subclusters):
-            if overlap[i] >= overlap_h:
+            if overlap[i] > overlap_h:
                 remain_clusters.append(i)
                 remain_degs_list.append(degs_list[i])
 
