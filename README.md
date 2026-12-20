@@ -58,7 +58,7 @@ This package is supported for *Linux* and *macOS*. The package has been tested o
 	normalization: Whether the data needs to be normalized. (default: True)
 	seed: Random seed. (default: 2023)
 	rare_h: Rare threshold to use when doing cluster decomposition. (default: 0.01)
-	merge_h: Threshold to use when doing cluster merge. (default: 50)
+	merge_h: Threshold to use when doing cluster merge. (default: 0.5)
 	overlap_h: Overlap threshold to identify rare sub-clusters. (default: 0.7)
 	save_full: Whether the full result needs to be saved. (default: True)
 	save_path:  Path to save results.
